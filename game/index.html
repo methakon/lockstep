@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockstep &mdash; the word is the key</title>
+<link rel="stylesheet" href="src/lockstep.css">
+</head>
+<body>
+<main id="app" class="app">
+  <header class="masthead">
+    <h1 class="wordmark">LOCK<span class="wordmark-accent">STEP</span></h1>
+    <p class="tagline">the word is the key &mdash; every try turns the lock</p>
+    <div class="masthead-tools">
+      <button id="help-button" class="ghost-button" type="button" aria-label="How to play">?</button>
+      <button id="restart-button" class="ghost-button" type="button">New round</button>
+    </div>
+  </header>
+
+  <section id="stage" class="stage" aria-live="polite">
+    <div id="lock-well" class="lock-well">
+      <div id="lock-face" class="lock-face"></div>
+      <div id="dials" class="dials"></div>
+      <div id="keypad" class="keypad"></div>
+    </div>
+
+    <aside id="status-card" class="status-card">
+      <p id="status-line" class="status-line">SIX CHAMBERS OF LUCK</p>
+      <p id="status-detail" class="status-detail"></p>
+      <div class="specimen" aria-label="A worked example of a read">
+        <p class="specimen-label">one read, spelled out</p>
+        <div class="specimen-row">
+          <span class="tooth dark mini">c</span>
+          <span class="tooth amber mini">r<span class="drift">2</span></span>
+          <span class="tooth cyan mini">a</span>
+          <span class="tooth dark mini">n</span>
+          <span class="tooth amber mini">e<span class="drift">1</span></span>
+        </div>
+        <p class="specimen-note">the lock holds one <b>a</b>, one <b>r</b>, one <b>e</b>. <b>a</b> is home; <b>r</b> sits two chambers off its home; <b>e</b> one.</p>
+      </div>
+      <div class="legend">
+        <div class="legend-row"><span class="chip cyan"></span><b>CYAN</b> the letter is home in its chamber</div>
+        <div class="legend-row"><span class="chip amber"></span><b>AMBER</b> in the lock, adrift: the digit is how many chambers from home</div>
+        <div class="legend-row"><span class="chip dark"></span><b>DARK</b> spent; the lock holds none of it</div>
+      </div>
+    </aside>
+
+    <section id="howto" class="howto" hidden>
+      <h2>How the lock reads</h2>
+      <ul class="rules">
+        <li><span class="chip cyan"></span><b>A cyan tooth</b> the letter sits in its own chamber, the right spot.</li>
+        <li><span class="chip amber"></span><b>An amber tooth</b> the letter is in the lock but adrift. The digit under it is how many chambers away its home sits, either direction.</li>
+        <li><span class="chip dark"></span><b>A dark tooth</b> the letter is spent: the lock holds none of it.</li>
+      </ul>
+      <p class="rules-foot">One five-letter word, six chambers, keyboard or keypad. Any five letters may be tried. Turn every tooth cyan and the lock springs open.</p>
+      <button id="howto-close" class="solid-button" type="button">Got it</button>
+    </section>
+  </section>
+
+  <div id="overlay" class="overlay" hidden></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

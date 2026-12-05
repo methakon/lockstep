@@ -1,0 +1,5 @@
+[
+  { "name": "1-open.jpg", "query": "?shot=start&seed=lockstep" },
+  { "name": "2-play.jpg", "query": "?shot=play&seed=lockstep" },
+  { "name": "3-end.jpg", "query": "?shot=end&seed=lockstep" }
+]
